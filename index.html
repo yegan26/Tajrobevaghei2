@@ -1,0 +1,2457 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>بازی آموزشی نیروهای نادیدنی | علوم پایه سوم (درس ۹ و ۱۰)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces — Electric Purple & Indigo theme */
+      --background: #f5f3ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #ede9fe;
+      --surface-container-high: #ddd6fe;
+
+      /* Ink */
+      --on-surface: #1e1b4b;
+      --on-surface-variant: #433875;
+
+      /* Rules */
+      --outline: #7c6fb0;
+      --outline-variant: #d8cef8;
+
+      /* Accents — Electric Purple & Indigo */
+      --primary: #6d28d9;
+      --on-primary: #ffffff;
+      --primary-container: #ddd6fe;
+      --on-primary-container: #2e1065;
+      --secondary: #3730a3;
+      --on-secondary: #ffffff;
+      --secondary-container: #e0e7ff;
+      --on-secondary-container: #1e1b4b;
+      --tertiary: #0284c7;
+      --tertiary-soft: #e0f2fe;
+      --error: #be123c;
+      --on-error: #ffffff;
+      --error-container: #ffe4e6;
+      --on-error-container: #881337;
+
+      /* Semantic */
+      --positive: #047857;
+      --on-positive: #ffffff;
+      --positive-container: #d1fae5;
+      --on-positive-container: #064e3b;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --on-warning-container: #78350f;
+
+      /* Focus */
+      --focus: #6d28d9;
+
+      /* Data series */
+      --data-1: #6d28d9;
+      --data-2: #3730a3;
+      --data-3: #0284c7;
+      --data-4: #d97706;
+      --data-context: #c4b5fd;
+
+      /* SVG illustration semantic palette */
+      --svg-magnet-n: #dc2626;
+      --svg-magnet-s: #3730a3;
+      --svg-magnet-tip: #cbd5e1;
+      --svg-iron: #475569;
+      --svg-iron-light: #94a3b8;
+      --svg-paper: #ffffff;
+      --svg-plastic: #bae6fd;
+      --svg-glass: #cffafe;
+      --svg-wood: #d97706;
+      --svg-wood-dark: #92400e;
+      --svg-apple: #e11d48;
+      --svg-leaf: #16a34a;
+      --svg-gold: #f59e0b;
+      --svg-gold-light: #fef08a;
+      --svg-gold-dark: #b45309;
+      --svg-silver: #94a3b8;
+      --svg-silver-light: #e2e8f0;
+      --svg-earth-ocean: #2563eb;
+      --svg-earth-land: #22c55e;
+      --svg-sky-panel: #f0f9ff;
+      --svg-grass: #4ade80;
+      --svg-clay: #ec4899;
+
+      /* Fonts */
+      --font-headline: 'Vazirmatn', sans-serif;
+      --font-body: 'Vazirmatn', sans-serif;
+      --font-label: 'Vazirmatn', sans-serif;
+
+      /* Type scale */
+      --display-size: clamp(1.75rem, 1.35rem + 1.6vw, 2.5rem);
+      --headline-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.18vw, 1.0625rem);
+      --label-size: 0.8125rem;
+
+      /* Shape */
+      --rounded: 1.25rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Style effects */
+      --shadow-purple: 0 6px 20px rgb(109 40 217 / 0.16);
+      --shadow-purple-deep: 0 12px 28px rgb(109 40 217 / 0.28);
+      --shadow-indigo: 0 6px 20px rgb(55 48 163 / 0.16);
+      --shadow-indigo-deep: 0 12px 28px rgb(55 48 163 / 0.26);
+      --shadow-sky: 0 6px 20px rgb(2 132 199 / 0.16);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      color: var(--on-surface);
+      background-color: var(--background);
+      letter-spacing: 0;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header & Identity Ribbon */
+    .site-header {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-indigo);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .brand-icon-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-purple);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+
+    .brand-subtitle {
+      margin: 0;
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .credits-pill-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+
+    .credit-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-primary-container);
+    }
+
+    .credit-divider {
+      color: var(--outline);
+      font-weight: 700;
+    }
+
+    /* Stepper Navigation */
+    .step-nav {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-purple);
+      padding: var(--space-sm);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .step-btn {
+      min-height: 48px;
+      border: none;
+      border-radius: var(--rounded-full);
+      background: transparent;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .step-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      transform: var(--pop-scale);
+    }
+
+    .step-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-purple);
+    }
+
+    .step-btn.is-done:not(.is-active) {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      color: var(--on-primary-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .step-btn.is-active .step-num {
+      background: var(--on-primary);
+      color: var(--primary);
+    }
+
+    .step-btn.is-done:not(.is-active) .step-num {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    /* Views */
+    .game-page {
+      display: none;
+      gap: var(--space-lg);
+      animation: pageEnter var(--dur-long) var(--ease-out) both;
+    }
+
+    .game-page.is-active {
+      display: grid;
+    }
+
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography & Sticker Treatments */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .display em, .section-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subhead {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.4;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Cards & Hero */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-purple-deep);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-purple);
+      padding: var(--space-lg);
+    }
+
+    .card-indigo {
+      box-shadow: var(--shadow-indigo);
+    }
+
+    .card-sky {
+      box-shadow: var(--shadow-sky);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .asymmetric-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Badges & Tags */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .badge-indigo {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+
+    .badge-positive {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    .badge-warning {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      border: none;
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-lg);
+      font-size: var(--body-size);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-purple);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: var(--shadow-purple-deep);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-indigo);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      box-shadow: var(--shadow-indigo-deep);
+    }
+
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+    }
+
+    .btn-soft:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-outline {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      box-shadow: 0 0 0 2px var(--outline);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .pill-input {
+      min-height: 44px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      border: 2px solid var(--outline);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--body-size);
+      font-weight: 600;
+      width: 100%;
+      max-width: 360px;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .pill-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px var(--primary-container);
+    }
+
+    /* Prominent Identity Plaque */
+    .shenasnameh-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-indigo);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .shenasnameh-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .shenasnameh-item {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-purple);
+    }
+
+    .shenasnameh-label {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .shenasnameh-value {
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      color: var(--secondary);
+    }
+
+    /* Lab Sub-navigation */
+    .lab-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-sm);
+      border-radius: var(--rounded-full);
+    }
+
+    .lab-tab-btn {
+      flex: 1 1 180px;
+      min-height: 44px;
+      border: none;
+      border-radius: var(--rounded-full);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: var(--body-size);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+
+    .lab-tab-btn:hover {
+      background: var(--surface-container-low);
+      transform: var(--pop-scale);
+    }
+
+    .lab-tab-btn.is-active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-indigo);
+    }
+
+    .lab-station {
+      display: none;
+      gap: var(--space-lg);
+    }
+
+    .lab-station.is-active {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      align-items: start;
+    }
+
+    /* Lab Stage SVG Container */
+    .lab-stage {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-purple);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .svg-stage-box {
+      width: 100%;
+      min-height: 290px;
+      border-radius: var(--rounded);
+      background: var(--svg-sky-panel);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: var(--space-sm);
+    }
+
+    .svg-stage-box svg {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      display: block;
+    }
+
+    /* Option Chips */
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .chip {
+      min-height: 44px;
+      border: none;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+
+    .chip:hover {
+      transform: var(--pop-scale);
+      background: var(--surface-container-high);
+    }
+
+    .chip.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-purple);
+    }
+
+    .chip.is-tested::after {
+      content: "✓";
+      margin-right: 4px;
+      font-weight: 900;
+    }
+
+    /* Slider */
+    .range-wrap {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .range-slider {
+      width: 100%;
+      height: 12px;
+      border-radius: var(--rounded-full);
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Feedback Banner */
+    .feedback-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .feedback-box.is-positive {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    .feedback-box.is-warning {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+
+    .feedback-box.is-error {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    /* Quiz / Detective Challenge */
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .detective-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-purple-deep);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .choice-btn {
+      min-height: 64px;
+      border: none;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: var(--space-md);
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      box-shadow: var(--shadow-purple);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      transform: var(--lift);
+      background: var(--surface-container-high);
+    }
+
+    .choice-btn.is-correct {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    .choice-btn.is-wrong {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Certificate / Badge Page */
+    .certificate-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-purple-deep);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+      text-align: center;
+      justify-items: center;
+    }
+
+    .metric-value {
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.2;
+      margin: var(--space-xs) 0;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-indigo);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .page-nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 860px) {
+      .hero-panel,
+      .asymmetric-grid,
+      .lab-station.is-active {
+        grid-template-columns: 1fr;
+      }
+      .step-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .step-nav {
+        grid-template-columns: 1fr;
+      }
+      .choice-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-panel,
+      .detective-card,
+      .certificate-panel {
+        padding: var(--space-lg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Top Header & Prominent Credits -->
+    <header class="site-header">
+      <div class="brand-block">
+        <div class="brand-icon-wrap" aria-hidden="true">
+          <i data-lucide="magnet"></i>
+        </div>
+        <div>
+          <h1 class="brand-title">کارآگاه نیروهای نادیدنی</h1>
+          <p class="brand-subtitle">علوم تجربی پایه سوم ابتدایی • درس نهم و دهم (نیرو، همه جا)</p>
+        </div>
+      </div>
+      <div class="credits-pill-bar" aria-label="شناسنامه اثر">
+        <span class="credit-chip">
+          <i data-lucide="user-check" aria-hidden="true"></i>
+          <span>طراح محتوا: یاسمن معدنی‌پور</span>
+        </span>
+        <span class="credit-divider" aria-hidden="true">|</span>
+        <span class="credit-chip">
+          <i data-lucide="building-2" aria-hidden="true"></i>
+          <span>اداره تکنولوژی، گروههای آموزشی و بررسی محتوا</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Step-by-Step Page Navigation -->
+    <nav class="step-nav" aria-label="مراحل گام‌به‌گام بازی">
+      <button type="button" class="step-btn is-active" id="nav-step-1" onclick="goToPage(1)">
+        <span class="step-num">۱</span>
+        <span>شروع و شناسنامه</span>
+      </button>
+      <button type="button" class="step-btn" id="nav-step-2" onclick="goToPage(2)">
+        <span class="step-num">۲</span>
+        <span>آزمایشگاه نیروها</span>
+      </button>
+      <button type="button" class="step-btn" id="nav-step-3" onclick="goToPage(3)">
+        <span class="step-num">۳</span>
+        <span>چالش کارآگاه علوم</span>
+      </button>
+      <button type="button" class="step-btn" id="nav-step-4" onclick="goToPage(4)">
+        <span class="step-num">۴</span>
+        <span>دریافت نشان</span>
+      </button>
+    </nav>
+
+    <!-- PAGE 1: START & CREDITS -->
+    <main id="page-1" class="game-page is-active" aria-labelledby="page1-title">
+      <section class="hero-panel">
+        <div style="display: grid; gap: var(--space-md);">
+          <span class="badge">
+            <i data-lucide="sparkles" aria-hidden="true"></i>
+            <span>ماموریت علمی پایه سوم</span>
+          </span>
+          <h2 id="page1-title" class="display">سفر به دنیای <em>نیروهای</em> نادیدنی!</h2>
+          <p style="margin: 0;">
+            سلام کارآگاه کوچک! در اطراف ما نیروهایی وجود دارند که با چشم دیده نمی‌شوند، اما اثرشان را می‌بینیم؛ مثل نیروی آهنربا و نیروی جاذبه زمین. در این بازی گام‌به‌گام، آزمایش انجام می‌دهی، راز «مشاهده» و «استنباط» را یاد می‌گیری و نشان ویژه کارآگاه نیرو را می‌گیری.
+          </p>
+
+          <div class="field-group">
+            <label for="student-name-start" class="field-label">نام کارآگاه (برای درج روی نشان افتخار پایانی):</label>
+            <input type="text" id="student-name-start" class="pill-input" placeholder="مثلاً: سارا احمدی" oninput="updateStudentName(this.value)">
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="goToPage(2)">
+              <span>ورود به آزمایشگاه نیروهای نادیدنی</span>
+              <i data-lucide="arrow-left" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="btn btn-soft" id="btn-reset-start" onclick="handleResetGame(this)">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              <span>شروع دوباره</span>
+            </button>
+          </div>
+          <p id="reset-status-msg" style="margin: 0; font-size: var(--label-size); color: var(--on-surface-variant);" aria-live="polite"></p>
+        </div>
+
+        <div class="svg-stage-box" aria-hidden="true">
+          <svg viewBox="0 0 360 280" role="img" aria-label="تصویر آهنربا، سیب و گیره فلزی">
+            <rect x="16" y="16" width="328" height="248" rx="28" fill="var(--surface-container)" />
+            <!-- Magnetic field arcs -->
+            <path d="M 110 95 Q 180 45 250 105" fill="none" stroke="var(--tertiary)" stroke-width="4" stroke-dasharray="8 7" stroke-linecap="round" />
+            <path d="M 110 140 Q 180 125 250 135" fill="none" stroke="var(--primary)" stroke-width="4" stroke-dasharray="8 7" stroke-linecap="round" />
+            <!-- Horseshoe Magnet -->
+            <path d="M 65 80 L 115 80 L 115 108 L 78 108 A 22 22 0 0 0 78 152 L 115 152 L 115 180 L 65 180 A 50 50 0 0 1 65 80 Z" fill="var(--svg-magnet-n)" />
+            <path d="M 65 130 L 65 180 L 115 180 L 115 152 L 78 152 A 22 22 0 0 1 56 130 Z" fill="var(--svg-magnet-s)" />
+            <rect x="102" y="80" width="16" height="28" rx="3" fill="var(--svg-magnet-tip)" />
+            <rect x="102" y="152" width="16" height="28" rx="3" fill="var(--svg-magnet-tip)" />
+            <!-- Paperclips -->
+            <rect x="242" y="102" width="38" height="16" rx="8" fill="none" stroke="var(--svg-iron)" stroke-width="5" />
+            <rect x="255" y="132" width="38" height="16" rx="8" fill="none" stroke="var(--svg-iron)" stroke-width="5" />
+            <!-- Falling Apple with Gravity Arrow -->
+            <circle cx="295" cy="195" r="24" fill="var(--svg-apple)" />
+            <path d="M 295 171 Q 305 156 318 162 Q 308 175 295 171 Z" fill="var(--svg-leaf)" />
+            <line x1="295" y1="224" x2="295" y2="250" stroke="var(--secondary)" stroke-width="5" stroke-linecap="round" />
+            <polyline points="286,242 295,252 304,242" fill="none" stroke="var(--secondary)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Earth ground strip -->
+            <rect x="40" y="254" width="280" height="10" rx="5" fill="var(--svg-grass)" />
+          </svg>
+        </div>
+      </section>
+
+      <!-- 3 Mission Cards -->
+      <section aria-label="مراحل ماموریت">
+        <div class="card-grid">
+          <article class="card">
+            <span class="badge">گام اول</span>
+            <h3 class="subhead" style="margin-top: var(--space-sm);">آزمایشگاه نیروهای نادیدنی</h3>
+            <p style="margin: var(--space-xs) 0 0;">آزمایش جذب آهنربا از پشت کاغذ، شیشه، چوب، پلاستیک و آهن؛ رها کردن اجسام در جاذبه زمین؛ و هل دادن و کشیدن.</p>
+          </article>
+          <article class="card card-sky">
+            <span class="badge badge-indigo">گام دوم</span>
+            <h3 class="subhead" style="margin-top: var(--space-sm);">چالش کارآگاه علوم</h3>
+            <p style="margin: var(--space-xs) 0 0;">آزمون ۸ معمای تصویری برای تشخیص درست «مشاهده» (دیدنی) از «استنباط» (نتیجه‌گیری علمی درباره علت).</p>
+          </article>
+          <article class="card card-indigo">
+            <span class="badge badge-positive">گام سوم</span>
+            <h3 class="subhead" style="margin-top: var(--space-sm);">دریافت نشان کارآگاه نیرو</h3>
+            <p style="margin: var(--space-xs) 0 0;">کسب نشان افتخار ویژه کارآگاه علوم پایه سوم به همراه کارنامه قابل دانلود از آزمایش‌ها و امتیازها.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Prominent Official Credits Section -->
+      <section class="shenasnameh-card" aria-labelledby="credits-title">
+        <div style="display: flex; align-items: center; gap: var(--space-sm);">
+          <i data-lucide="award" aria-hidden="true"></i>
+          <h3 id="credits-title" class="subhead">شناسنامه رسمی محتوای آموزشی</h3>
+        </div>
+        <div class="shenasnameh-grid">
+          <div class="shenasnameh-item">
+            <span class="shenasnameh-label">طراح محتوا</span>
+            <span class="shenasnameh-value">یاسمن معدنی‌پور</span>
+          </div>
+          <div class="shenasnameh-item">
+            <span class="shenasnameh-label">مرجع تخصصی و بررسی</span>
+            <span class="shenasnameh-value">اداره تکنولوژی، گروههای آموزشی و بررسی محتوا</span>
+          </div>
+          <div class="shenasnameh-item">
+            <span class="shenasnameh-label">موضوع درسی</span>
+            <span class="shenasnameh-value">علوم پایه سوم • درس ۹ و ۱۰ (نیرو، همه جا)</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- PAGE 2: INTERACTIVE INVISIBLE FORCES LAB -->
+    <section id="page-2" class="game-page" aria-labelledby="page2-title">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+        <div>
+          <h2 id="page2-title" class="section-title">آزمایشگاه <em>نیروهای</em> نادیدنی</h2>
+          <p style="margin: var(--space-xs) 0 0; color: var(--on-surface-variant);">هر سه ایستگاه آزمایش را امتحان کن تا نشان آزمایشگر را بگیری.</p>
+        </div>
+        <div id="lab-progress-badge" class="badge badge-indigo">پیشرفت آزمایشگاه: ۰ از ۳ ایستگاه</div>
+      </div>
+
+      <!-- Lab Station Selector -->
+      <div class="lab-tabs" role="tablist" aria-label="ایستگاه‌های آزمایشگاه">
+        <button type="button" role="tab" aria-selected="true" id="tab-magnet" class="lab-tab-btn is-active" onclick="switchLabTab('magnet')">
+          <i data-lucide="magnet" aria-hidden="true"></i>
+          <span>۱. آهنربا از پشت اجسام</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" id="tab-gravity" class="lab-tab-btn" onclick="switchLabTab('gravity')">
+          <i data-lucide="arrow-down-circle" aria-hidden="true"></i>
+          <span>۲. نیروی جاذبه زمین</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" id="tab-pushpull" class="lab-tab-btn" onclick="switchLabTab('pushpull')">
+          <i data-lucide="move-horizontal" aria-hidden="true"></i>
+          <span>۳. هل دادن و کشیدن</span>
+        </button>
+      </div>
+
+      <!-- STATION 1: MAGNETISM THROUGH MATERIALS -->
+      <div id="station-magnet" class="lab-station is-active">
+        <div class="lab-stage">
+          <div class="svg-stage-box">
+            <svg id="magnet-svg" viewBox="0 0 460 280" role="img" aria-label="شبیه‌ساز عبور نیروی آهنربا از پشت مانع">
+              <!-- Table background -->
+              <rect x="20" y="220" width="420" height="22" rx="11" fill="var(--surface-container-high)" />
+              <!-- Magnetic field lines (dynamic opacity/visibility) -->
+              <g id="mag-field-waves" opacity="0.25">
+                <path d="M 130 95 Q 230 55 320 95" fill="none" stroke="var(--primary)" stroke-width="3.5" stroke-dasharray="7 6" stroke-linecap="round" />
+                <path d="M 130 135 Q 230 135 320 135" fill="none" stroke="var(--tertiary)" stroke-width="4" stroke-dasharray="7 6" stroke-linecap="round" />
+                <path d="M 130 175 Q 230 215 320 175" fill="none" stroke="var(--primary)" stroke-width="3.5" stroke-dasharray="7 6" stroke-linecap="round" />
+              </g>
+
+              <!-- Magnet Group (translates horizontally based on distance) -->
+              <g id="mag-actor" transform="translate(0, 0)">
+                <rect x="30" y="95" width="90" height="40" rx="8" fill="var(--svg-magnet-n)" />
+                <rect x="30" y="135" width="90" height="40" rx="8" fill="var(--svg-magnet-s)" />
+                <rect x="102" y="95" width="22" height="40" rx="4" fill="var(--svg-magnet-tip)" />
+                <rect x="102" y="135" width="22" height="40" rx="4" fill="var(--svg-magnet-tip)" />
+                <text x="66" y="122" fill="var(--on-primary)" font-size="18" font-weight="800" text-anchor="middle">N</text>
+                <text x="66" y="162" fill="var(--on-primary)" font-size="18" font-weight="800" text-anchor="middle">S</text>
+              </g>
+
+              <!-- Barrier Sheet in the Middle -->
+              <g id="mag-barrier">
+                <rect id="mag-barrier-rect" x="215" y="45" width="26" height="175" rx="8" fill="var(--svg-paper)" stroke="var(--outline)" stroke-width="3" />
+                <text id="mag-barrier-label" x="228" y="34" fill="var(--on-surface)" font-size="14" font-weight="800" text-anchor="middle">کاغذ</text>
+              </g>
+
+              <!-- Test Object Group (Paperclip or Wooden Pencil) -->
+              <g id="mag-target-clip" transform="translate(0, 0)">
+                <rect x="335" y="122" width="48" height="22" rx="11" fill="none" stroke="var(--svg-iron)" stroke-width="6" />
+                <rect x="345" y="128" width="28" height="10" rx="5" fill="none" stroke="var(--svg-iron-light)" stroke-width="3" />
+              </g>
+              <g id="mag-target-pencil" transform="translate(0, 0)" style="display: none;">
+                <rect x="325" y="124" width="66" height="18" rx="4" fill="var(--svg-wood)" />
+                <polygon points="325,124 307,133 325,142" fill="var(--warning-container)" />
+                <polygon points="313,130 307,133 313,136" fill="var(--on-surface)" />
+              </g>
+            </svg>
+          </div>
+          <div id="magnet-result-box" class="feedback-box" aria-live="polite">
+            <strong>مشاهده آزمایش:</strong>
+            <span id="magnet-result-text">آهنربا را به جسم نزدیک کن و جنس مانع میانی را تغییر بده!</span>
+          </div>
+        </div>
+
+        <div class="card" style="display: grid; gap: var(--space-md);">
+          <h3 class="subhead">تنظیمات آزمایش آهنربا</h3>
+
+          <div>
+            <span class="field-label" style="display: block; margin-bottom: var(--space-xs);">۱. انتخاب مانع میانی (بین آهنربا و جسم):</span>
+            <div class="chip-group" id="barrier-chips">
+              <button type="button" class="chip is-selected" data-barrier="paper" onclick="selectBarrier('paper')">کاغذ</button>
+              <button type="button" class="chip" data-barrier="plastic" onclick="selectBarrier('plastic')">پلاستیک</button>
+              <button type="button" class="chip" data-barrier="glass" onclick="selectBarrier('glass')">شیشه</button>
+              <button type="button" class="chip" data-barrier="wood" onclick="selectBarrier('wood')">چوب نازک</button>
+              <button type="button" class="chip" data-barrier="iron" onclick="selectBarrier('iron')">ورق آهن ضخیم</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="field-label" style="display: block; margin-bottom: var(--space-xs);">۲. انتخاب جسم آزمایشی:</span>
+            <div class="chip-group">
+              <button type="button" class="chip is-selected" id="obj-clip-btn" onclick="selectMagnetObject('clip')">گیره آهنی</button>
+              <button type="button" class="chip" id="obj-pencil-btn" onclick="selectMagnetObject('pencil')">مداد چوبی</button>
+            </div>
+          </div>
+
+          <div class="range-wrap">
+            <label for="magnet-distance-slider" class="field-label">۳. میزان نزدیکی آهنربا (<span id="magnet-closeness-label">۳۰٪</span>):</label>
+            <input type="range" id="magnet-distance-slider" class="range-slider" min="0" max="100" value="30" oninput="updateMagnetDistance(this.value)">
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="snapMagnetClose()">
+              <i data-lucide="zap" aria-hidden="true"></i>
+              <span>نزدیک کردن کامل آهنربا</span>
+            </button>
+            <button type="button" class="btn btn-soft" onclick="resetMagnetPosition()">دور کردن</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATION 2: EARTH'S GRAVITY -->
+      <div id="station-gravity" class="lab-station">
+        <div class="lab-stage">
+          <div class="svg-stage-box">
+            <svg id="gravity-svg" viewBox="0 0 460 280" role="img" aria-label="شبیه‌ساز نیروی جاذبه زمین">
+              <!-- Mode A: Lab Drop -->
+              <g id="gravity-mode-lab">
+                <!-- Height ruler -->
+                <line x1="55" y1="30" x2="55" y2="235" stroke="var(--outline)" stroke-width="3" stroke-dasharray="5 5" />
+                <text x="55" y="20" fill="var(--on-surface-variant)" font-size="13" font-weight="700" text-anchor="middle">ارتفاع</text>
+                <!-- Falling object -->
+                <g id="grav-object-group" transform="translate(230, 58)">
+                  <circle id="grav-shape-apple" cx="0" cy="0" r="24" fill="var(--svg-apple)" />
+                  <path id="grav-shape-apple-leaf" d="M 0 -24 Q 10 -38 22 -32 Q 12 -20 0 -24 Z" fill="var(--svg-leaf)" />
+                  <circle id="grav-shape-ball" cx="0" cy="0" r="26" fill="var(--svg-gold)" stroke="var(--secondary)" stroke-width="4" style="display:none;" />
+                  <ellipse id="grav-shape-feather" cx="0" cy="0" rx="24" ry="9" transform="rotate(-18)" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="3" style="display:none;" />
+                  <polygon id="grav-shape-stone" points="-24,14 -16,-18 14,-20 26,8 8,22" fill="var(--svg-iron)" style="display:none;" />
+                </g>
+                <!-- Gravity Force Arrow -->
+                <g id="grav-arrow-group" opacity="0.9">
+                  <line x1="290" y1="90" x2="290" y2="165" stroke="var(--primary)" stroke-width="6" stroke-linecap="round" />
+                  <polyline points="278,153 290,168 302,153" fill="none" stroke="var(--primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+                  <text x="355" y="132" fill="var(--primary)" font-size="14" font-weight="800" text-anchor="middle">جاذبه زمین</text>
+                </g>
+                <!-- Ground -->
+                <rect x="30" y="238" width="400" height="24" rx="12" fill="var(--svg-grass)" />
+                <text x="230" y="255" fill="var(--on-positive-container)" font-size="13" font-weight="800" text-anchor="middle">سطح زمین</text>
+              </g>
+
+              <!-- Mode B: Globe Center Pull -->
+              <g id="gravity-mode-globe" style="display: none;">
+                <circle cx="230" cy="140" r="78" fill="var(--svg-earth-ocean)" />
+                <path d="M 190 95 Q 220 80 250 105 Q 265 130 235 145 Q 200 135 190 95 Z" fill="var(--svg-earth-land)" />
+                <path d="M 245 155 Q 280 155 275 190 Q 245 205 225 180 Z" fill="var(--svg-earth-land)" />
+                <circle cx="230" cy="140" r="10" fill="var(--svg-gold)" />
+                <text x="230" y="144" fill="var(--on-surface)" font-size="11" font-weight="800" text-anchor="middle">مرکز</text>
+                <!-- Globe Drop Apple -->
+                <g id="globe-apple-group" transform="translate(230, 32)">
+                  <circle cx="0" cy="0" r="14" fill="var(--svg-apple)" />
+                </g>
+                <!-- Arrows pointing to center -->
+                <line x1="230" y1="22" x2="230" y2="54" stroke="var(--primary)" stroke-width="4" stroke-linecap="round" />
+                <line x1="230" y1="258" x2="230" y2="226" stroke="var(--primary)" stroke-width="4" stroke-linecap="round" />
+                <line x1="112" y1="140" x2="144" y2="140" stroke="var(--primary)" stroke-width="4" stroke-linecap="round" />
+                <line x1="348" y1="140" x2="316" y2="140" stroke="var(--primary)" stroke-width="4" stroke-linecap="round" />
+              </g>
+            </svg>
+          </div>
+          <div id="gravity-result-box" class="feedback-box" aria-live="polite">
+            <strong>مشاهده آزمایش:</strong>
+            <span id="gravity-result-text">یک جسم انتخاب کن و دکمه «رها کردن جسم» را بزن تا نیروی جاذبه زمین را ببینی.</span>
+          </div>
+        </div>
+
+        <div class="card card-indigo" style="display: grid; gap: var(--space-md);">
+          <h3 class="subhead">تنظیمات آزمایش جاذبه زمین</h3>
+
+          <div>
+            <span class="field-label" style="display: block; margin-bottom: var(--space-xs);">۱. انتخاب حالت آزمایش:</span>
+            <div class="chip-group">
+              <button type="button" class="chip is-selected" id="grav-mode-lab-btn" onclick="setGravityMode('lab')">رها کردن در آزمایشگاه</button>
+              <button type="button" class="chip" id="grav-mode-globe-btn" onclick="setGravityMode('globe')">آزمایش دور کره زمین</button>
+            </div>
+          </div>
+
+          <div id="grav-lab-controls" style="display: grid; gap: var(--space-md);">
+            <div>
+              <span class="field-label" style="display: block; margin-bottom: var(--space-xs);">۲. انتخاب جسم:</span>
+              <div class="chip-group">
+                <button type="button" class="chip is-selected" id="grav-obj-apple" onclick="selectGravityObject('apple')">سیب قرمز</button>
+                <button type="button" class="chip" id="grav-obj-ball" onclick="selectGravityObject('ball')">توپ</button>
+                <button type="button" class="chip" id="grav-obj-stone" onclick="selectGravityObject('stone')">سنگ</button>
+                <button type="button" class="chip" id="grav-obj-feather" onclick="selectGravityObject('feather')">پر پرنده</button>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" onclick="dropGravityObject()">
+                <i data-lucide="arrow-down" aria-hidden="true"></i>
+                <span>رها کردن جسم</span>
+              </button>
+              <button type="button" class="btn btn-soft" onclick="resetGravityObject()">بالا بردن دوباره</button>
+            </div>
+          </div>
+
+          <div id="grav-globe-controls" style="display: none; gap: var(--space-md);">
+            <span class="field-label">از کدام طرف کره زمین سیب را رها می‌کنی؟</span>
+            <div class="chip-group">
+              <button type="button" class="chip" onclick="dropGlobeApple('north')">بالا (شمال)</button>
+              <button type="button" class="chip" onclick="dropGlobeApple('east')">راست (شرق)</button>
+              <button type="button" class="chip" onclick="dropGlobeApple('south')">پایین (جنوب)</button>
+              <button type="button" class="chip" onclick="dropGlobeApple('west')">چپ (غرب)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATION 3: PUSH & PULL -->
+      <div id="station-pushpull" class="lab-station">
+        <div class="lab-stage">
+          <div class="svg-stage-box">
+            <svg id="pushpull-svg" viewBox="0 0 460 280" role="img" aria-label="شبیه‌ساز نیروی هل دادن و کشیدن">
+              <!-- Track Surface -->
+              <rect id="pp-ground" x="20" y="210" width="420" height="28" rx="14" fill="var(--surface-container-high)" />
+              <text id="pp-ground-label" x="230" y="229" fill="var(--on-surface)" font-size="13" font-weight="800" text-anchor="middle">کف صاف (اصطکاک کم)</text>
+
+              <!-- Cart / Wagon Mode -->
+              <g id="pp-cart-mode">
+                <g id="pp-cart-group" transform="translate(175, 130)">
+                  <rect x="0" y="10" width="110" height="54" rx="14" fill="var(--primary)" />
+                  <circle cx="24" cy="68" r="14" fill="var(--secondary)" />
+                  <circle cx="24" cy="68" r="5" fill="var(--surface-container-low)" />
+                  <circle cx="86" cy="68" r="14" fill="var(--secondary)" />
+                  <circle cx="86" cy="68" r="5" fill="var(--surface-container-low)" />
+                  <text x="55" y="42" fill="var(--on-primary)" font-size="14" font-weight="800" text-anchor="middle">چرخ‌دستی</text>
+                  <!-- Force Arrow -->
+                  <g id="pp-arrow-push" style="display: block;">
+                    <line x1="-58" y1="36" x2="-10" y2="36" stroke="var(--tertiary)" stroke-width="6" stroke-linecap="round" />
+                    <polyline points="-22,24 -8,36 -22,48" fill="none" stroke="var(--tertiary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+                  </g>
+                  <g id="pp-arrow-pull" style="display: none;">
+                    <line x1="118" y1="36" x2="168" y2="36" stroke="var(--svg-gold-dark)" stroke-width="6" stroke-linecap="round" />
+                    <polyline points="156,24 170,36 156,48" fill="none" stroke="var(--svg-gold-dark)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+                  </g>
+                </g>
+              </g>
+
+              <!-- Clay Shape Change Mode -->
+              <g id="pp-clay-mode" style="display: none;">
+                <ellipse id="pp-clay-ball" cx="230" cy="175" rx="52" ry="36" fill="var(--svg-clay)" />
+                <text x="230" y="180" fill="var(--on-primary)" font-size="14" font-weight="800" text-anchor="middle">خمیر بازی</text>
+                <line x1="230" y1="75" x2="230" y2="122" stroke="var(--primary)" stroke-width="6" stroke-linecap="round" />
+                <polyline points="218,110 230,125 242,110" fill="none" stroke="var(--primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+            </svg>
+          </div>
+          <div id="pp-result-box" class="feedback-box" aria-live="polite">
+            <strong>مشاهده آزمایش:</strong>
+            <span id="pp-result-text">نوع نیرو (هل دادن یا کشیدن) و اثر آن را انتخاب کن و دکمه «اعمال نیرو» را بزن!</span>
+          </div>
+        </div>
+
+        <div class="card card-sky" style="display: grid; gap: var(--space-md);">
+          <h3 class="subhead">تنظیمات آزمایش هل دادن و کشیدن</h3>
+
+          <div>
+            <span class="field-label" style="display: block; margin-bottom: var(--space-xs);">۱. نوع نیرو:</span>
+            <div class="chip-group">
+              <button type="button" class="chip is-selected" id="pp-type-push" onclick="selectPushPullType('push')">هل دادن (به راست)</button>
+              <button type="button" class="chip" id="pp-type-pull" onclick="selectPushPullType('pull')">کشیدن (به چپ)</button>
+              <button type="button" class="chip" id="pp-type-shape" onclick="selectPushPullType('shape')">فشار برای تغییر شکل (خمیر)</button>
+            </div>
+          </div>
+
+          <div id="pp-surface-wrap">
+            <span class="field-label" style="display: block; margin-bottom: var(--space-xs);">۲. جنس سطح حرکت:</span>
+            <div class="chip-group">
+              <button type="button" class="chip is-selected" id="pp-surf-smooth" onclick="selectPushPullSurface('smooth')">کف صاف</button>
+              <button type="button" class="chip" id="pp-surf-grass" onclick="selectPushPullSurface('grass')">چمن زبر</button>
+            </div>
+          </div>
+
+          <div id="pp-strength-wrap">
+            <span class="field-label" style="display: block; margin-bottom: var(--space-xs);">۳. اندازه نیرو:</span>
+            <div class="chip-group">
+              <button type="button" class="chip" id="pp-str-low" onclick="selectPushPullStrength('low')">کم</button>
+              <button type="button" class="chip is-selected" id="pp-str-medium" onclick="selectPushPullStrength('medium')">متوسط</button>
+              <button type="button" class="chip" id="pp-str-high" onclick="selectPushPullStrength('high')">زیاد</button>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="applyPushPullForce()">
+              <i data-lucide="play" aria-hidden="true"></i>
+              <span>اعمال نیرو</span>
+            </button>
+            <button type="button" class="btn btn-soft" onclick="resetPushPull()">برگشت به وسط</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-nav-footer">
+        <button type="button" class="btn btn-soft" onclick="goToPage(1)">
+          <i data-lucide="arrow-right" aria-hidden="true"></i>
+          <span>بازگشت به صفحه شروع</span>
+        </button>
+        <button type="button" class="btn btn-primary" onclick="goToPage(3)">
+          <span>مرحله بعد: چالش کارآگاه علوم</span>
+          <i data-lucide="arrow-left" aria-hidden="true"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 3: SCIENCE DETECTIVE CHALLENGE (OBSERVATION VS INFERENCE) -->
+    <section id="page-3" class="game-page" aria-labelledby="page3-title">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+        <div>
+          <h2 id="page3-title" class="section-title">چالش کارآگاه علوم: <em>مشاهده</em> یا استنباط؟</h2>
+          <p style="margin: var(--space-xs) 0 0; color: var(--on-surface-variant);">کارآگاه باید فرق چیزی را که می‌بیند با نتیجه‌گیری علمی تشخیص دهد.</p>
+        </div>
+        <div class="badge" id="quiz-score-pill">امتیاز چالش: ۰ از ۸۰</div>
+      </div>
+
+      <!-- Pre-training Explanation Cards -->
+      <div class="asymmetric-grid">
+        <div class="card">
+          <span class="badge badge-indigo">راهنمای ۱: مشاهده</span>
+          <p style="margin: var(--space-sm) 0 0;">
+            <strong>مشاهده</strong> یعنی چیزی که مستقیماً با چشم می‌بینیم، با گوش می‌شنویم یا با دست لمس می‌کنیم.
+            <br><em>مثال:</em> «گیره آهنی روی میز حرکت کرد و به آهنربا چسبید.»
+          </p>
+        </div>
+        <div class="card card-indigo">
+          <span class="badge">راهنمای ۲: استنباط علمی</span>
+          <p style="margin: var(--space-sm) 0 0;">
+            <strong>استنباط</strong> یعنی فکر کردن درباره <em>علت</em> اتفاقی که دیده‌ایم؛ به‌خصوص نیروهای نادیدنی!
+            <br><em>مثال:</em> «یک نیروی نادیدنی مغناطیسی گیره را به سمت آهنربا کشید.»
+          </p>
+        </div>
+      </div>
+
+      <!-- Active Question Card -->
+      <div class="detective-card" id="detective-card-wrap">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+          <span class="badge" id="quiz-progress-label">معمای ۱ از ۸</span>
+          <span class="badge badge-positive" id="quiz-streak-label">پاسخ درست پیاپی: ۰</span>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="quiz-progress-bar" style="width: 12.5%;"></div>
+        </div>
+
+        <div class="asymmetric-grid" style="align-items: center;">
+          <div style="display: grid; gap: var(--space-md);">
+            <h3 class="section-title" id="quiz-question-text" style="font-size: var(--headline-size);">در حال بارگذاری معما…</h3>
+            <p id="quiz-context-hint" style="margin: 0; color: var(--on-surface-variant);"></p>
+          </div>
+          <div class="svg-stage-box" style="min-height: 180px;" id="quiz-illustration" aria-hidden="true"></div>
+        </div>
+
+        <div class="choice-grid">
+          <button type="button" class="choice-btn" id="choice-obs-btn" onclick="submitDetectiveAnswer('observation')">
+            <i data-lucide="eye" aria-hidden="true"></i>
+            <span>این یک «مشاهده» است</span>
+          </button>
+          <button type="button" class="choice-btn" id="choice-inf-btn" onclick="submitDetectiveAnswer('inference')">
+            <i data-lucide="brain" aria-hidden="true"></i>
+            <span>این یک «استنباط» علمی است</span>
+          </button>
+        </div>
+
+        <div id="quiz-feedback-box" class="feedback-box" style="display: none;" aria-live="polite">
+          <strong id="quiz-feedback-title"></strong>
+          <span id="quiz-feedback-text"></span>
+          <div class="btn-row" style="margin-top: var(--space-xs);">
+            <button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="nextDetectiveQuestion()">
+              <span>معمای بعدی</span>
+              <i data-lucide="arrow-left" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Completed Summary Banner inside Page 3 -->
+      <div class="detective-card" id="quiz-complete-panel" style="display: none; text-align: center; justify-items: center;">
+        <span class="badge badge-positive">پایان چالش کارآگاه علوم</span>
+        <h3 class="section-title">آفرین! هر ۸ معما را بررسی کردی!</h3>
+        <p id="quiz-final-summary-text" style="margin: 0; max-width: 55ch;"></p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="goToPage(4)">
+            <span>رفتن به صفحه دریافت نشان کارآگاه نیرو</span>
+            <i data-lucide="award" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="btn btn-soft" onclick="restartQuiz()">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>تکرار چالش کارآگاه</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="page-nav-footer">
+        <button type="button" class="btn btn-soft" onclick="goToPage(2)">
+          <i data-lucide="arrow-right" aria-hidden="true"></i>
+          <span>بازگشت به آزمایشگاه</span>
+        </button>
+        <button type="button" class="btn btn-primary" onclick="goToPage(4)">
+          <span>مرحله آخر: دریافت نشان کارآگاه</span>
+          <i data-lucide="arrow-left" aria-hidden="true"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 4: FINAL BADGE & CERTIFICATE -->
+    <section id="page-4" class="game-page" aria-labelledby="page4-title">
+      <div class="certificate-panel">
+        <span class="badge" id="badge-rank-pill">نشان افتخار علوم پایه سوم</span>
+        <h2 id="page4-title" class="display">گواهینامه <em>کارآگاه</em> نیرو</h2>
+
+        <!-- Dynamic SVG Detective Badge -->
+        <div id="final-badge-svg-wrap" aria-hidden="true"></div>
+
+        <div class="field-group" style="width: 100%; max-width: 360px; text-align: right;">
+          <label for="student-name-final" class="field-label">نام کارآگاه روی نشان:</label>
+          <input type="text" id="student-name-final" class="pill-input" placeholder="نام خود را بنویس…" oninput="updateStudentName(this.value)">
+        </div>
+
+        <p id="certificate-statement" style="margin: 0; max-width: 60ch; font-weight: 600;"></p>
+
+        <div class="card-grid" style="width: 100%; text-align: right;">
+          <div class="card">
+            <span class="field-label">آزمایشگاه نیروهای نادیدنی</span>
+            <div class="metric-value" id="summary-lab-count">۰ از ۳</div>
+            <p style="margin: 0; font-size: var(--label-size); color: var(--on-surface-variant);">ایستگاه‌های آزمایش تکمیل‌شده</p>
+          </div>
+          <div class="card card-sky">
+            <span class="field-label">دقت چالش کارآگاه</span>
+            <div class="metric-value" id="summary-quiz-score">۰ از ۸</div>
+            <p style="margin: 0; font-size: var(--label-size); color: var(--on-surface-variant);">تشخیص مشاهده و استنباط</p>
+          </div>
+          <div class="card card-indigo">
+            <span class="field-label">مجموع امتیاز ماموریت</span>
+            <div class="metric-value" id="summary-total-points">۰ از ۱۱۰</div>
+            <p style="margin: 0; font-size: var(--label-size); color: var(--on-surface-variant);">آزمایشگاه (۳۰) + چالش کارآگاه (۸۰)</p>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="downloadReport()">
+            <i data-lucide="download" aria-hidden="true"></i>
+            <span>دانلود کارنامه کارآگاه نیرو</span>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="goToPage(2)">
+            <i data-lucide="flask-conical" aria-hidden="true"></i>
+            <span>مرور آزمایشگاه</span>
+          </button>
+          <button type="button" class="btn btn-soft" onclick="handleResetGame(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>شروع دوباره بازی</span>
+          </button>
+        </div>
+
+        <div class="shenasnameh-card" style="width: 100%; text-align: right;">
+          <div class="shenasnameh-grid">
+            <div class="shenasnameh-item">
+              <span class="shenasnameh-label">طراح محتوای آموزشی</span>
+              <span class="shenasnameh-value">یاسمن معدنی‌پور</span>
+            </div>
+            <div class="shenasnameh-item">
+              <span class="shenasnameh-label">تأیید و نظارت علمی</span>
+              <span class="shenasnameh-value">اداره تکنولوژی، گروههای آموزشی و بررسی محتوا</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-nav-footer">
+        <button type="button" class="btn btn-soft" onclick="goToPage(3)">
+          <i data-lucide="arrow-right" aria-hidden="true"></i>
+          <span>بازگشت به چالش کارآگاه</span>
+        </button>
+        <button type="button" class="btn btn-outline" onclick="goToPage(1)">
+          <span>صفحه شروع و شناسنامه</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Persistent Footer Credits -->
+    <footer class="site-footer">
+      <div>
+        <strong>بازی آموزشی علوم تجربی پایه سوم (درس ۹ و ۱۰: نیرو، همه جا)</strong>
+      </div>
+      <div>
+        طراح محتوا: <strong>یاسمن معدنی‌پور</strong> • <strong>اداره تکنولوژی، گروههای آموزشی و بررسی محتوا</strong>
+      </div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const DETECTIVE_QUESTIONS = [
+      {
+        id: `q1`,
+        statement: `وقتی آهنربا را پشت صفحه شیشه‌ای نگه داشتیم، گیره آهنی روی شیشه حرکت کرد و به طرف آهنربا آمد.`,
+        type: `observation`,
+        hint: `این جمله درباره چیزی است که با چشم خودمان دیده‌ایم یا درباره علت نادیدنی آن؟`,
+        explanation: `درست است! حرکت کردن گیره آهنی روی شیشه چیزی است که مستقیماً با چشم می‌بینیم؛ پس یک «مشاهده» است.`,
+        svgType: `magnet-glass`
+      },
+      {
+        id: `q2`,
+        statement: `یک نیروی نادیدنی مغناطیسی از شیشه عبور کرد و گیره آهنی را به سمت آهنربا کشید.`,
+        type: `inference`,
+        hint: `آیا می‌توانیم خودِ نیروی مغناطیسی را با چشم ببینیم؟`,
+        explanation: `آفرین! ما نیروی مغناطیسی را با چشم نمی‌بینیم؛ بلکه از روی حرکت گیره به وجود این نیروی نادیدنی پی می‌بریم. پس «استنباط» است.`,
+        svgType: `magnet-waves`
+      },
+      {
+        id: `q3`,
+        statement: `وقتی سیب را از بالای میز رها کردیم، به سمت زمین افتاد.`,
+        type: `observation`,
+        hint: `افتادن سیب به پایین با حواس پنج‌گانه دیده می‌شود یا فقط حدس زده می‌شود؟`,
+        explanation: `دقیقاً! افتادن سیب به سمت زمین با چشم دیده می‌شود؛ بنابراین یک «مشاهده» است.`,
+        svgType: `apple-fall`
+      },
+      {
+        id: `q4`,
+        statement: `زمین با نیروی جاذبه خود، سیب را به سمت مرکز زمین می‌کشد.`,
+        type: `inference`,
+        hint: `در این جمله درباره علتِ افتادن سیب (یک نیروی نادیدنی) صحبت شده است.`,
+        explanation: `بسیار عالی! نیروی جاذبه زمین دیدنی نیست؛ ما با فکر کردن درباره افتادن اجسام، وجود جاذبه را «استنباط» می‌کنیم.`,
+        svgType: `earth-gravity`
+      },
+      {
+        id: `q5`,
+        statement: `پسر توپ را روی چمن شوت کرد؛ توپ کمی قل خورد و بعد ایستاد.`,
+        type: `observation`,
+        hint: `آیا قل خوردن و متوقف شدن توپ با چشم دیده می‌شود؟`,
+        explanation: `آفرین! حرکت کردن و ایستادن توپ روی چمن را مستقیماً می‌بینیم؛ پس یک «مشاهده» است.`,
+        svgType: `ball-grass`
+      },
+      {
+        id: `q6`,
+        statement: `نیروی اصطکاک بین چمن و توپ باعث شد سرعت توپ کم شود و بایستد.`,
+        type: `inference`,
+        hint: `این جمله علت علمی توقف توپ را توضیح می‌دهد.`,
+        explanation: `درست است! توضیح دادنِ علت ایستادن توپ (نیروی اصطکاک) یک نتیجه‌گیری علمی یا «استنباط» است.`,
+        svgType: `friction-arrow`
+      },
+      {
+        id: `q7`,
+        statement: `آهنربا گیره فلزی را از پشت کاغذ کشید، اما مداد چوبی هیچ تکانی نخورد.`,
+        type: `observation`,
+        hint: `به کلمه‌های جمله دقت کن: فقط اتفاقی که دیده شده بیان شده است.`,
+        explanation: `عالی! تکان خوردن گیره و بی‌حرکت ماندن مداد چوبی هر دو با چشم دیده می‌شوند؛ پس این جمله «مشاهده» است.`,
+        svgType: `clip-pencil`
+      },
+      {
+        id: `q8`,
+        statement: `آهنربا فقط بر اجسام آهنی اثر می‌گذارد و به چوب نیروی مغناطیسی وارد نمی‌کند.`,
+        type: `inference`,
+        hint: `این جمله یک قانون و نتیجه‌گیری کلی از آزمایش است.`,
+        explanation: `فوق‌العاده است! کشف یک قانون کلی از روی چند آزمایش، همان «استنباط» علمی است.`,
+        svgType: `rule-bulb`
+      }
+    ];
+
+    const BARRIER_META = {
+      paper: { name: `کاغذ`, color: `var(--svg-paper)`, width: 16, blocks: false },
+      plastic: { name: `پلاستیک`, color: `var(--svg-plastic)`, width: 22, blocks: false },
+      glass: { name: `شیشه`, color: `var(--svg-glass)`, width: 24, blocks: false },
+      wood: { name: `چوب نازک`, color: `var(--svg-wood)`, width: 24, blocks: false },
+      iron: { name: `ورق آهن ضخیم`, color: `var(--svg-iron)`, width: 34, blocks: true }
+    };
+
+    const GRAVITY_OBJECTS = {
+      apple: { name: `سیب قرمز`, speedMs: 420 },
+      ball: { name: `توپ`, speedMs: 400 },
+      stone: { name: `سنگ`, speedMs: 360 },
+      feather: { name: `پر پرنده`, speedMs: 950 }
+    };
+
+    let appState = {
+      currentPage: 1,
+      studentName: ``,
+      activeLabTab: `magnet`,
+      magnetBarrier: `paper`,
+      magnetObject: `clip`,
+      magnetCloseness: 30,
+      testedStations: {
+        magnet: false,
+        gravity: false,
+        pushpull: false
+      },
+      testedBarriers: [],
+      gravityMode: `lab`,
+      gravityObject: `apple`,
+      ppType: `push`,
+      ppSurface: `smooth`,
+      ppStrength: `medium`,
+      quizIndex: 0,
+      quizAnswers: {},
+      quizStreak: 0,
+      quizDone: false
+    };
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    async function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore transient host storage errors
+        }
+      }
+    }
+
+    async function loadSavedState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          return await window.notebookAppApi.getAppState();
+        } catch (err) {
+          return null;
+        }
+      }
+      return null;
+    }
+
+    function toPersianDigits(val) {
+      const map = [`۰`, `۱`, `۲`, `۳`, `۴`, `۵`, `۶`, `۷`, `۸`, `۹`];
+      return String(val).replace(/\d/g, function (d) {
+        return map[Number(d)];
+      });
+    }
+
+    function goToPage(pageNum) {
+      appState.currentPage = pageNum;
+      for (let i = 1; i <= 4; i++) {
+        const pageEl = document.getElementById(`page-${i}`);
+        const navEl = document.getElementById(`nav-step-${i}`);
+        if (pageEl) {
+          pageEl.classList.toggle(`is-active`, i === pageNum);
+        }
+        if (navEl) {
+          navEl.classList.toggle(`is-active`, i === pageNum);
+        }
+      }
+      updateStepCompletionBadges();
+      if (pageNum === 3) {
+        renderDetectiveQuestion();
+      }
+      if (pageNum === 4) {
+        renderCertificatePage();
+      }
+      saveAppState();
+      refreshIcons();
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    function updateStepCompletionBadges() {
+      const labDoneCount = countTestedStations();
+      const step2 = document.getElementById(`nav-step-2`);
+      const step3 = document.getElementById(`nav-step-3`);
+      const step4 = document.getElementById(`nav-step-4`);
+      if (step2) step2.classList.toggle(`is-done`, labDoneCount === 3);
+      if (step3) step3.classList.toggle(`is-done`, Boolean(appState.quizDone));
+      if (step4) step4.classList.toggle(`is-done`, labDoneCount === 3 && Boolean(appState.quizDone));
+    }
+
+    function updateStudentName(val) {
+      appState.studentName = val;
+      const startInput = document.getElementById(`student-name-start`);
+      const finalInput = document.getElementById(`student-name-final`);
+      if (startInput && startInput.value !== val) startInput.value = val;
+      if (finalInput && finalInput.value !== val) finalInput.value = val;
+      if (appState.currentPage === 4) {
+        renderCertificatePage();
+      }
+      saveAppState();
+    }
+
+    function countTestedStations() {
+      let count = 0;
+      if (appState.testedStations.magnet) count++;
+      if (appState.testedStations.gravity) count++;
+      if (appState.testedStations.pushpull) count++;
+      return count;
+    }
+
+    function updateLabProgressBadge() {
+      const badge = document.getElementById(`lab-progress-badge`);
+      if (!badge) return;
+      const count = countTestedStations();
+      badge.textContent = `پیشرفت آزمایشگاه: ${toPersianDigits(count)} از ۳ ایستگاه`;
+      if (count === 3) {
+        badge.className = `badge badge-positive`;
+      } else {
+        badge.className = `badge badge-indigo`;
+      }
+      updateStepCompletionBadges();
+    }
+
+    function switchLabTab(tabName) {
+      appState.activeLabTab = tabName;
+      const tabs = [`magnet`, `gravity`, `pushpull`];
+      tabs.forEach(function (t) {
+        const btn = document.getElementById(`tab-${t}`);
+        const panel = document.getElementById(`station-${t}`);
+        const active = t === tabName;
+        if (btn) {
+          btn.classList.toggle(`is-active`, active);
+          btn.setAttribute(`aria-selected`, active ? `true` : `false`);
+        }
+        if (panel) {
+          panel.classList.toggle(`is-active`, active);
+        }
+      });
+      saveAppState();
+      refreshIcons();
+    }
+
+    /* ---------------- STATION 1: MAGNETISM ---------------- */
+    function selectBarrier(barrierKey) {
+      appState.magnetBarrier = barrierKey;
+      const buttons = document.querySelectorAll(`#barrier-chips .chip`);
+      buttons.forEach(function (btn) {
+        const key = btn.getAttribute(`data-barrier`);
+        btn.classList.toggle(`is-selected`, key === barrierKey);
+      });
+      updateMagnetLabVisuals();
+      saveAppState();
+    }
+
+    function selectMagnetObject(objKey) {
+      appState.magnetObject = objKey;
+      const clipBtn = document.getElementById(`obj-clip-btn`);
+      const pencilBtn = document.getElementById(`obj-pencil-btn`);
+      if (clipBtn) clipBtn.classList.toggle(`is-selected`, objKey === `clip`);
+      if (pencilBtn) pencilBtn.classList.toggle(`is-selected`, objKey === `pencil`);
+      updateMagnetLabVisuals();
+      saveAppState();
+    }
+
+    function updateMagnetDistance(val) {
+      appState.magnetCloseness = Number(val);
+      updateMagnetLabVisuals();
+      saveAppState();
+    }
+
+    function snapMagnetClose() {
+      appState.magnetCloseness = 95;
+      const slider = document.getElementById(`magnet-distance-slider`);
+      if (slider) slider.value = `95`;
+      updateMagnetLabVisuals();
+      saveAppState();
+    }
+
+    function resetMagnetPosition() {
+      appState.magnetCloseness = 20;
+      const slider = document.getElementById(`magnet-distance-slider`);
+      if (slider) slider.value = `20`;
+      updateMagnetLabVisuals();
+      saveAppState();
+    }
+
+    function updateMagnetLabVisuals() {
+      const barrier = BARRIER_META[appState.magnetBarrier] || BARRIER_META.paper;
+      const closeness = appState.magnetCloseness;
+      const closenessLabel = document.getElementById(`magnet-closeness-label`);
+      if (closenessLabel) closenessLabel.textContent = `${toPersianDigits(closeness)}٪`;
+
+      const barrierRect = document.getElementById(`mag-barrier-rect`);
+      const barrierLabel = document.getElementById(`mag-barrier-label`);
+      if (barrierRect) {
+        barrierRect.setAttribute(`fill`, barrier.color);
+        barrierRect.setAttribute(`width`, String(barrier.width));
+        barrierRect.setAttribute(`x`, String(228 - barrier.width / 2));
+      }
+      if (barrierLabel) {
+        barrierLabel.textContent = barrier.name;
+      }
+
+      const clipGroup = document.getElementById(`mag-target-clip`);
+      const pencilGroup = document.getElementById(`mag-target-pencil`);
+      if (clipGroup) clipGroup.style.display = appState.magnetObject === `clip` ? `block` : `none`;
+      if (pencilGroup) pencilGroup.style.display = appState.magnetObject === `pencil` ? `block` : `none`;
+
+      const magActor = document.getElementById(`mag-actor`);
+      const shiftX = Math.round((closeness / 100) * 68);
+      if (magActor) {
+        magActor.setAttribute(`transform`, `translate(${shiftX}, 0)`);
+      }
+
+      const fieldWaves = document.getElementById(`mag-field-waves`);
+      if (fieldWaves) {
+        fieldWaves.setAttribute(`opacity`, closeness >= 55 ? `0.95` : `0.28`);
+      }
+
+      const resultBox = document.getElementById(`magnet-result-box`);
+      const resultText = document.getElementById(`magnet-result-text`);
+      if (!resultBox || !resultText) return;
+
+      let attracted = false;
+      if (appState.magnetObject === `pencil`) {
+        if (clipGroup) clipGroup.setAttribute(`transform`, `translate(0, 0)`);
+        resultBox.className = `feedback-box is-warning`;
+        resultText.textContent = `مداد چوبی تکان نخورد! آهنربا به چوب نیروی مغناطیسی وارد نمی‌کند؛ چون فقط اجسام آهنی جذب آهنربا می‌شوند.`;
+      } else if (closeness < 55) {
+        if (clipGroup) clipGroup.setAttribute(`transform`, `translate(0, 0)`);
+        resultBox.className = `feedback-box`;
+        resultText.textContent = `آهنربا هنوز از گیره آهنی دور است. لغزنده را جلوتر ببر یا دکمه «نزدیک کردن کامل آهنربا» را بزن.`;
+      } else if (barrier.blocks) {
+        if (clipGroup) clipGroup.setAttribute(`transform`, `translate(0, 0)`);
+        resultBox.className = `feedback-box is-error`;
+        resultText.textContent = `ورق آهن ضخیم جلوی عبور نیروی مغناطیسی را گرفت! به همین دلیل گیره آهنی در پشت آن جذب نشد.`;
+        markBarrierTested(appState.magnetBarrier);
+      } else {
+        attracted = true;
+        const pullDist = -92 + Math.round(barrier.width / 2);
+        if (clipGroup) clipGroup.setAttribute(`transform`, `translate(${pullDist}, 0)`);
+        resultBox.className = `feedback-box is-positive`;
+        resultText.textContent = `جذب شد! نیروی نادیدنی آهنربا از پشت «${barrier.name}» عبور کرد و گیره آهنی را به سمت خودش کشید.`;
+        markBarrierTested(appState.magnetBarrier);
+      }
+
+      if (attracted || (appState.magnetBarrier === `iron` && closeness >= 55)) {
+        appState.testedStations.magnet = true;
+        updateLabProgressBadge();
+      }
+    }
+
+    function markBarrierTested(barrierKey) {
+      if (barrierKey && !appState.testedBarriers.includes(barrierKey)) {
+        appState.testedBarriers.push(barrierKey);
+      }
+      syncBarrierTestedChips();
+    }
+
+    function syncBarrierTestedChips() {
+      const buttons = document.querySelectorAll(`#barrier-chips .chip`);
+      buttons.forEach(function (btn) {
+        const key = btn.getAttribute(`data-barrier`);
+        btn.classList.toggle(`is-tested`, appState.testedBarriers.includes(key));
+      });
+    }
+
+    /* ---------------- STATION 2: GRAVITY ---------------- */
+    function setGravityMode(mode) {
+      appState.gravityMode = mode;
+      const modeLabBtn = document.getElementById(`grav-mode-lab-btn`);
+      const modeGlobeBtn = document.getElementById(`grav-mode-globe-btn`);
+      const svgLab = document.getElementById(`gravity-mode-lab`);
+      const svgGlobe = document.getElementById(`gravity-mode-globe`);
+      const labControls = document.getElementById(`grav-lab-controls`);
+      const globeControls = document.getElementById(`grav-globe-controls`);
+
+      if (modeLabBtn) modeLabBtn.classList.toggle(`is-selected`, mode === `lab`);
+      if (modeGlobeBtn) modeGlobeBtn.classList.toggle(`is-selected`, mode === `globe`);
+      if (svgLab) svgLab.style.display = mode === `lab` ? `block` : `none`;
+      if (svgGlobe) svgGlobe.style.display = mode === `globe` ? `block` : `none`;
+      if (labControls) labControls.style.display = mode === `lab` ? `grid` : `none`;
+      if (globeControls) globeControls.style.display = mode === `globe` ? `grid` : `none`;
+
+      const resBox = document.getElementById(`gravity-result-box`);
+      const resText = document.getElementById(`gravity-result-text`);
+      if (resBox && resText) {
+        resBox.className = `feedback-box`;
+        resText.textContent = mode === `lab`
+          ? `یک جسم انتخاب کن و دکمه «رها کردن جسم» را بزن تا نیروی جاذبه زمین را ببینی.`
+          : `یک جهت از دور کره زمین انتخاب کن تا ببینی سیب به کدام طرف می‌افتد!`;
+      }
+      saveAppState();
+    }
+
+    function selectGravityObject(objKey) {
+      appState.gravityObject = objKey;
+      const keys = [`apple`, `ball`, `stone`, `feather`];
+      keys.forEach(function (k) {
+        const btn = document.getElementById(`grav-obj-${k}`);
+        if (btn) btn.classList.toggle(`is-selected`, k === objKey);
+      });
+      const appleShape = document.getElementById(`grav-shape-apple`);
+      const leafShape = document.getElementById(`grav-shape-apple-leaf`);
+      const ballShape = document.getElementById(`grav-shape-ball`);
+      const featherShape = document.getElementById(`grav-shape-feather`);
+      const stoneShape = document.getElementById(`grav-shape-stone`);
+
+      if (appleShape) appleShape.style.display = objKey === `apple` ? `block` : `none`;
+      if (leafShape) leafShape.style.display = objKey === `apple` ? `block` : `none`;
+      if (ballShape) ballShape.style.display = objKey === `ball` ? `block` : `none`;
+      if (featherShape) featherShape.style.display = objKey === `feather` ? `block` : `none`;
+      if (stoneShape) stoneShape.style.display = objKey === `stone` ? `block` : `none`;
+
+      resetGravityObject();
+      saveAppState();
+    }
+
+    function resetGravityObject() {
+      const group = document.getElementById(`grav-object-group`);
+      if (group) {
+        group.style.transition = `none`;
+        group.setAttribute(`transform`, `translate(230, 58)`);
+      }
+    }
+
+    function dropGravityObject() {
+      const group = document.getElementById(`grav-object-group`);
+      const meta = GRAVITY_OBJECTS[appState.gravityObject] || GRAVITY_OBJECTS.apple;
+      if (group) {
+        group.style.transition = `transform ${meta.speedMs}ms var(--ease-out)`;
+        group.setAttribute(`transform`, `translate(230, 214)`);
+      }
+      const resBox = document.getElementById(`gravity-result-box`);
+      const resText = document.getElementById(`gravity-result-text`);
+      if (resBox && resText) {
+        resBox.className = `feedback-box is-positive`;
+        if (appState.gravityObject === `feather`) {
+          resText.textContent = `پر آرام‌تر پایین آمد (به خاطر مقاومت هوا)، اما باز هم به سمت زمین افتاد! نیروی جاذبه زمین همه اجسام را به پایین می‌کشد.`;
+        } else {
+          resText.textContent = `${meta.name} بلافاصله به سمت زمین افتاد! زمین با نیروی نادیدنی جاذبه، همه چیز را به سمت خودش می‌کشد.`;
+        }
+      }
+      appState.testedStations.gravity = true;
+      updateLabProgressBadge();
+      saveAppState();
+    }
+
+    function dropGlobeApple(dir) {
+      const globeApple = document.getElementById(`globe-apple-group`);
+      const startMap = {
+        north: `translate(230, 22)`,
+        east: `translate(348, 140)`,
+        south: `translate(230, 258)`,
+        west: `translate(112, 140)`
+      };
+      const endMap = {
+        north: `translate(230, 50)`,
+        east: `translate(320, 140)`,
+        south: `translate(230, 230)`,
+        west: `translate(140, 140)`
+      };
+      const dirNames = {
+        north: `شمال (بالا)`,
+        east: `شرق (راست)`,
+        south: `جنوب (پایین)`,
+        west: `غرب (چپ)`
+      };
+      if (globeApple) {
+        globeApple.style.transition = `none`;
+        globeApple.setAttribute(`transform`, startMap[dir] || startMap.north);
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            globeApple.style.transition = `transform 420ms var(--ease-out)`;
+            globeApple.setAttribute(`transform`, endMap[dir] || endMap.north);
+          });
+        });
+      }
+      const resBox = document.getElementById(`gravity-result-box`);
+      const resText = document.getElementById(`gravity-result-text`);
+      if (resBox && resText) {
+        resBox.className = `feedback-box is-positive`;
+        resText.textContent = `سیب از سمت ${dirNames[dir]} هم به طرف مرکز زمین کشیده شد! در هر جای کره زمین، جهت نیروی جاذبه به سمت مرکز زمین است.`;
+      }
+      appState.testedStations.gravity = true;
+      updateLabProgressBadge();
+      saveAppState();
+    }
+
+    /* ---------------- STATION 3: PUSH & PULL ---------------- */
+    function selectPushPullType(type) {
+      appState.ppType = type;
+      const btnPush = document.getElementById(`pp-type-push`);
+      const btnPull = document.getElementById(`pp-type-pull`);
+      const btnShape = document.getElementById(`pp-type-shape`);
+      if (btnPush) btnPush.classList.toggle(`is-selected`, type === `push`);
+      if (btnPull) btnPull.classList.toggle(`is-selected`, type === `pull`);
+      if (btnShape) btnShape.classList.toggle(`is-selected`, type === `shape`);
+
+      const cartMode = document.getElementById(`pp-cart-mode`);
+      const clayMode = document.getElementById(`pp-clay-mode`);
+      const surfWrap = document.getElementById(`pp-surface-wrap`);
+      const strWrap = document.getElementById(`pp-strength-wrap`);
+      const arrPush = document.getElementById(`pp-arrow-push`);
+      const arrPull = document.getElementById(`pp-arrow-pull`);
+
+      const isShape = type === `shape`;
+      if (cartMode) cartMode.style.display = isShape ? `none` : `block`;
+      if (clayMode) clayMode.style.display = isShape ? `block` : `none`;
+      if (surfWrap) surfWrap.style.display = isShape ? `none` : `block`;
+      if (strWrap) strWrap.style.display = isShape ? `none` : `block`;
+      if (arrPush) arrPush.style.display = type === `push` ? `block` : `none`;
+      if (arrPull) arrPull.style.display = type === `pull` ? `block` : `none`;
+
+      resetPushPull();
+      saveAppState();
+    }
+
+    function selectPushPullSurface(surf) {
+      appState.ppSurface = surf;
+      const btnSmooth = document.getElementById(`pp-surf-smooth`);
+      const btnGrass = document.getElementById(`pp-surf-grass`);
+      if (btnSmooth) btnSmooth.classList.toggle(`is-selected`, surf === `smooth`);
+      if (btnGrass) btnGrass.classList.toggle(`is-selected`, surf === `grass`);
+
+      const ground = document.getElementById(`pp-ground`);
+      const groundLabel = document.getElementById(`pp-ground-label`);
+      if (ground) {
+        ground.setAttribute(`fill`, surf === `grass` ? `var(--svg-grass)` : `var(--surface-container-high)`);
+      }
+      if (groundLabel) {
+        groundLabel.textContent = surf === `grass` ? `چمن زبر (اصطکاک زیاد)` : `کف صاف (اصطکاک کم)`;
+      }
+      saveAppState();
+    }
+
+    function selectPushPullStrength(str) {
+      appState.ppStrength = str;
+      const keys = [`low`, `medium`, `high`];
+      keys.forEach(function (k) {
+        const btn = document.getElementById(`pp-str-${k}`);
+        if (btn) btn.classList.toggle(`is-selected`, k === str);
+      });
+      saveAppState();
+    }
+
+    function resetPushPull() {
+      const cart = document.getElementById(`pp-cart-group`);
+      const clay = document.getElementById(`pp-clay-ball`);
+      if (cart) {
+        cart.style.transition = `none`;
+        cart.setAttribute(`transform`, `translate(175, 130)`);
+      }
+      if (clay) {
+        clay.setAttribute(`rx`, `52`);
+        clay.setAttribute(`ry`, `36`);
+        clay.setAttribute(`cy`, `175`);
+      }
+    }
+
+    function applyPushPullForce() {
+      const resBox = document.getElementById(`pp-result-box`);
+      const resText = document.getElementById(`pp-result-text`);
+
+      if (appState.ppType === `shape`) {
+        const clay = document.getElementById(`pp-clay-ball`);
+        if (clay) {
+          clay.setAttribute(`rx`, `78`);
+          clay.setAttribute(`ry`, `18`);
+          clay.setAttribute(`cy`, `192`);
+        }
+        if (resBox && resText) {
+          resBox.className = `feedback-box is-positive`;
+          resText.textContent = `شکل خمیر تغییر کرد! نیرو فقط باعث حرکت نمی‌شود، بلکه می‌تواند شکل جسم‌ها را هم تغییر دهد.`;
+        }
+      } else {
+        const cart = document.getElementById(`pp-cart-group`);
+        const distMap = { low: 45, medium: 90, high: 135 };
+        let dist = distMap[appState.ppStrength] || 90;
+        if (appState.ppSurface === `grass`) {
+          dist = Math.round(dist * 0.48);
+        }
+        const newX = appState.ppType === `push` ? 175 + dist : 175 - dist;
+        if (cart) {
+          cart.style.transition = `transform 460ms var(--ease-out)`;
+          cart.setAttribute(`transform`, `translate(${newX}, 130)`);
+        }
+        if (resBox && resText) {
+          resBox.className = `feedback-box is-positive`;
+          const verb = appState.ppType === `push` ? `هل دادن` : `کشیدن`;
+          const surfText = appState.ppSurface === `grass`
+            ? `چمن زبر اصطکاک بیشتری داشت و چرخ‌دستی زودتر ایستاد!`
+            : `روی کف صاف اصطکاک کم است و چرخ‌دستی مسافت بیشتری رفت.`;
+          resText.textContent = `با نیروی ${verb} چرخ‌دستی به حرکت درآمد! ${surfText}`;
+        }
+      }
+
+      appState.testedStations.pushpull = true;
+      updateLabProgressBadge();
+      saveAppState();
+    }
+
+    /* ---------------- PAGE 3: DETECTIVE CHALLENGE ---------------- */
+    function getQuizScore() {
+      let score = 0;
+      DETECTIVE_QUESTIONS.forEach(function (q) {
+        if (appState.quizAnswers[q.id] === q.type) {
+          score += 10;
+        }
+      });
+      return score;
+    }
+
+    function getQuizCorrectCount() {
+      let count = 0;
+      DETECTIVE_QUESTIONS.forEach(function (q) {
+        if (appState.quizAnswers[q.id] === q.type) {
+          count++;
+        }
+      });
+      return count;
+    }
+
+    function buildQuizSvg(svgType) {
+      if (svgType === `magnet-glass` || svgType === `magnet-waves`) {
+        return `<svg viewBox="0 0 260 150" role="img" aria-label="تصویر آهنربا و گیره">
+          <rect x="20" y="55" width="60" height="40" rx="8" fill="var(--svg-magnet-n)" />
+          <rect x="65" y="55" width="16" height="40" rx="4" fill="var(--svg-magnet-tip)" />
+          <rect x="122" y="20" width="16" height="110" rx="6" fill="var(--svg-glass)" stroke="var(--outline)" stroke-width="2" />
+          <path d="M 88 75 Q 130 55 170 75" fill="none" stroke="var(--primary)" stroke-width="3" stroke-dasharray="6 5" />
+          <rect x="176" y="65" width="38" height="18" rx="9" fill="none" stroke="var(--svg-iron)" stroke-width="5" />
+        </svg>`;
+      }
+      if (svgType === `apple-fall` || svgType === `earth-gravity`) {
+        return `<svg viewBox="0 0 260 150" role="img" aria-label="تصویر افتادن سیب">
+          <circle cx="130" cy="52" r="22" fill="var(--svg-apple)" />
+          <path d="M 130 30 Q 138 18 148 23 Q 140 33 130 30 Z" fill="var(--svg-leaf)" />
+          <line x1="130" y1="80" x2="130" y2="115" stroke="var(--primary)" stroke-width="5" stroke-linecap="round" />
+          <polyline points="120,106 130,118 140,106" fill="none" stroke="var(--primary)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="30" y="124" width="200" height="14" rx="7" fill="var(--svg-grass)" />
+        </svg>`;
+      }
+      if (svgType === `ball-grass` || svgType === `friction-arrow`) {
+        return `<svg viewBox="0 0 260 150" role="img" aria-label="تصویر توپ روی چمن">
+          <circle cx="150" cy="88" r="24" fill="var(--svg-gold)" stroke="var(--secondary)" stroke-width="4" />
+          <line x1="60" y1="88" x2="108" y2="88" stroke="var(--tertiary)" stroke-width="5" stroke-linecap="round" />
+          <polyline points="98,78 110,88 98,98" fill="none" stroke="var(--tertiary)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="25" y="114" width="210" height="18" rx="9" fill="var(--svg-grass)" />
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 260 150" role="img" aria-label="تصویر آزمایش آهنربا و مداد">
+        <rect x="25" y="55" width="56" height="36" rx="8" fill="var(--svg-magnet-s)" />
+        <rect x="135" y="42" width="38" height="18" rx="9" fill="none" stroke="var(--svg-iron)" stroke-width="5" />
+        <rect x="135" y="88" width="68" height="16" rx="4" fill="var(--svg-wood)" />
+      </svg>`;
+    }
+
+    function renderDetectiveQuestion() {
+      const cardWrap = document.getElementById(`detective-card-wrap`);
+      const donePanel = document.getElementById(`quiz-complete-panel`);
+      const scorePill = document.getElementById(`quiz-score-pill`);
+      if (scorePill) {
+        scorePill.textContent = `امتیاز چالش: ${toPersianDigits(getQuizScore())} از ۸۰`;
+      }
+
+      if (appState.quizDone) {
+        if (cardWrap) cardWrap.style.display = `none`;
+        if (donePanel) donePanel.style.display = `grid`;
+        const sumText = document.getElementById(`quiz-final-summary-text`);
+        if (sumText) {
+          sumText.textContent = `تو از ۸ معمای کارآگاه علوم، به ${toPersianDigits(getQuizCorrectCount())} معما پاسخ درست دادی و امتیاز ${toPersianDigits(getQuizScore())} از ۸۰ را کسب کردی!`;
+        }
+        return;
+      }
+
+      if (cardWrap) cardWrap.style.display = `grid`;
+      if (donePanel) donePanel.style.display = `none`;
+
+      const idx = Math.min(Math.max(appState.quizIndex, 0), DETECTIVE_QUESTIONS.length - 1);
+      const q = DETECTIVE_QUESTIONS[idx];
+
+      const progLabel = document.getElementById(`quiz-progress-label`);
+      const streakLabel = document.getElementById(`quiz-streak-label`);
+      const progBar = document.getElementById(`quiz-progress-bar`);
+      const qText = document.getElementById(`quiz-question-text`);
+      const qHint = document.getElementById(`quiz-context-hint`);
+      const qIllus = document.getElementById(`quiz-illustration`);
+
+      if (progLabel) progLabel.textContent = `معمای ${toPersianDigits(idx + 1)} از ${toPersianDigits(DETECTIVE_QUESTIONS.length)}`;
+      if (streakLabel) streakLabel.textContent = `پاسخ درست پیاپی: ${toPersianDigits(appState.quizStreak)}`;
+      if (progBar) progBar.style.width = `${((idx + 1) / DETECTIVE_QUESTIONS.length) * 100}%`;
+      if (qText) qText.textContent = q.statement;
+      if (qHint) qHint.textContent = q.hint;
+      if (qIllus) qIllus.innerHTML = buildQuizSvg(q.svgType);
+
+      const obsBtn = document.getElementById(`choice-obs-btn`);
+      const infBtn = document.getElementById(`choice-inf-btn`);
+      const fbBox = document.getElementById(`quiz-feedback-box`);
+      const fbTitle = document.getElementById(`quiz-feedback-title`);
+      const fbText = document.getElementById(`quiz-feedback-text`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+
+      const savedChoice = appState.quizAnswers[q.id];
+      if (obsBtn) {
+        obsBtn.className = `choice-btn`;
+        obsBtn.disabled = Boolean(savedChoice);
+      }
+      if (infBtn) {
+        infBtn.className = `choice-btn`;
+        infBtn.disabled = Boolean(savedChoice);
+      }
+
+      if (savedChoice) {
+        const isCorrect = savedChoice === q.type;
+        if (savedChoice === `observation` && obsBtn) {
+          obsBtn.classList.add(isCorrect ? `is-correct` : `is-wrong`);
+        }
+        if (savedChoice === `inference` && infBtn) {
+          infBtn.classList.add(isCorrect ? `is-correct` : `is-wrong`);
+        }
+        if (fbBox && fbTitle && fbText) {
+          fbBox.style.display = `grid`;
+          fbBox.className = isCorrect ? `feedback-box is-positive` : `feedback-box is-error`;
+          fbTitle.textContent = isCorrect ? `آفرین کارآگاه! پاسخ درست است.` : `نزدیک بود! این نکته را ببین:`;
+          fbText.textContent = q.explanation;
+        }
+        if (nextBtn) {
+          nextBtn.innerHTML = idx === DETECTIVE_QUESTIONS.length - 1
+            ? `<span>پایان چالش و دیدن کارنامه</span><i data-lucide="arrow-left" aria-hidden="true"></i>`
+            : `<span>معمای بعدی</span><i data-lucide="arrow-left" aria-hidden="true"></i>`;
+        }
+      } else {
+        if (fbBox) fbBox.style.display = `none`;
+      }
+
+      refreshIcons();
+    }
+
+    function submitDetectiveAnswer(choice) {
+      const q = DETECTIVE_QUESTIONS[appState.quizIndex];
+      if (!q || appState.quizAnswers[q.id]) return;
+
+      appState.quizAnswers[q.id] = choice;
+      if (choice === q.type) {
+        appState.quizStreak += 1;
+      } else {
+        appState.quizStreak = 0;
+      }
+      renderDetectiveQuestion();
+      saveAppState();
+    }
+
+    function nextDetectiveQuestion() {
+      if (appState.quizIndex < DETECTIVE_QUESTIONS.length - 1) {
+        appState.quizIndex += 1;
+      } else {
+        appState.quizDone = true;
+      }
+      updateStepCompletionBadges();
+      renderDetectiveQuestion();
+      saveAppState();
+    }
+
+    function restartQuiz() {
+      appState.quizIndex = 0;
+      appState.quizAnswers = {};
+      appState.quizStreak = 0;
+      appState.quizDone = false;
+      updateStepCompletionBadges();
+      renderDetectiveQuestion();
+      saveAppState();
+    }
+
+    /* ---------------- PAGE 4: CERTIFICATE & BADGE ---------------- */
+    function renderCertificatePage() {
+      const labCount = countTestedStations();
+      const quizCorrect = getQuizCorrectCount();
+      const quizScore = getQuizScore();
+      const totalPoints = labCount * 10 + quizScore;
+      const isGold = labCount === 3 && quizCorrect >= 6;
+
+      const badgePill = document.getElementById(`badge-rank-pill`);
+      const svgWrap = document.getElementById(`final-badge-svg-wrap`);
+      const statement = document.getElementById(`certificate-statement`);
+      const sumLab = document.getElementById(`summary-lab-count`);
+      const sumQuiz = document.getElementById(`summary-quiz-score`);
+      const sumTotal = document.getElementById(`summary-total-points`);
+
+      if (sumLab) sumLab.textContent = `${toPersianDigits(labCount)} از ۳`;
+      if (sumQuiz) sumQuiz.textContent = `${toPersianDigits(quizCorrect)} از ۸`;
+      if (sumTotal) sumTotal.textContent = `${toPersianDigits(totalPoints)} از ۱۱۰`;
+
+      const displayName = appState.studentName && appState.studentName.trim()
+        ? appState.studentName.trim()
+        : `کارآگاه عزیز پایه سوم`;
+
+      if (badgePill) {
+        badgePill.className = isGold ? `badge badge-warning` : `badge badge-indigo`;
+        badgePill.textContent = isGold ? `نشان طلایی کارآگاه نیرو` : `نشان نقره‌ای کاوشگر نیرو`;
+      }
+
+      if (statement) {
+        if (isGold) {
+          statement.textContent = `تبریک به «${displayName}»! تو هر سه ایستگاه آزمایشگاه نیروهای نادیدنی را انجام دادی و در چالش تشخیص مشاهده و استنباط درخشیدی. اکنون رسماً نشان طلایی کارآگاه نیرو را دریافت می‌کنی!`;
+        } else {
+          statement.textContent = `آفرین «${displayName}»! تا الان ${toPersianDigits(totalPoints)} امتیاز گرفتی. برای دریافت نشان طلایی کارآگاه نیرو، همه ایستگاه‌های آزمایشگاه را امتحان کن و حداقل به ۶ معمای چالش پاسخ درست بده.`;
+        }
+      }
+
+      if (svgWrap) {
+        const ringColor = isGold ? `var(--svg-gold)` : `var(--svg-silver)`;
+        const innerColor = isGold ? `var(--svg-gold-light)` : `var(--svg-silver-light)`;
+        const starColor = isGold ? `var(--svg-gold-dark)` : `var(--secondary)`;
+        const rankText = isGold ? `نشان طلایی کارآگاه نیرو` : `نشان نقره‌ای کاوشگر نیرو`;
+
+        svgWrap.innerHTML = `<svg width="240" height="240" viewBox="0 0 240 240" role="img" aria-label="${rankText}">
+          <polygon points="85,165 65,228 95,212 115,232 120,170" fill="var(--primary)" />
+          <polygon points="155,165 175,228 145,212 125,232 120,170" fill="var(--secondary)" />
+          <circle cx="120" cy="108" r="78" fill="${ringColor}" />
+          <circle cx="120" cy="108" r="62" fill="${innerColor}" stroke="var(--surface-container-low)" stroke-width="5" />
+          <polygon points="120,56 132,86 164,88 139,108 147,139 120,122 93,139 101,108 76,88 108,86" fill="${starColor}" />
+          <rect x="28" y="148" width="184" height="32" rx="16" fill="var(--on-surface)" />
+          <text x="120" y="169" fill="var(--on-primary)" font-size="13" font-weight="800" text-anchor="middle">${rankText}</text>
+        </svg>`;
+      }
+    }
+
+    function downloadReport() {
+      const displayName = appState.studentName && appState.studentName.trim()
+        ? appState.studentName.trim()
+        : `دانش‌آموز پایه سوم`;
+      const labCount = countTestedStations();
+      const quizCorrect = getQuizCorrectCount();
+      const totalPoints = labCount * 10 + getQuizScore();
+      const rank = labCount === 3 && quizCorrect >= 6 ? `نشان طلایی کارآگاه نیرو` : `نشان نقره‌ای کاوشگر نیرو`;
+
+      const reportText = [
+        `کارنامه بازی آموزشی کارآگاه نیروهای نادیدنی`,
+        `علوم تجربی پایه سوم ابتدایی — درس نهم و دهم (نیرو، همه جا)`,
+        `----------------------------------------------------`,
+        `نام دانش‌آموز: ${displayName}`,
+        `رتبه کسب‌شده: ${rank}`,
+        `ایستگاه‌های آزمایشگاه تکمیل‌شده: ${toPersianDigits(labCount)} از ۳`,
+        `پاسخ درست در چالش مشاهده و استنباط: ${toPersianDigits(quizCorrect)} از ۸`,
+        `مجموع امتیاز: ${toPersianDigits(totalPoints)} از ۱۱۰`,
+        `----------------------------------------------------`,
+        `طراح محتوا: یاسمن معدنی‌پور`,
+        `اداره تکنولوژی، گروههای آموزشی و بررسی محتوا`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: reportText,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `karnameh-nirooha.txt`
+        });
+      }
+    }
+
+    function handleResetGame(btn) {
+      const statusMsg = document.getElementById(`reset-status-msg`);
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `برای تأیید دوباره کلیک کن`;
+        if (statusMsg) statusMsg.textContent = `اگر مطمئنی، یک بار دیگر روی دکمه بزن تا امتیازها صفر شوند.`;
+        return;
+      }
+
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>شروع دوباره</span>`;
+      }
+
+      appState = {
+        currentPage: 1,
+        studentName: ``,
+        activeLabTab: `magnet`,
+        magnetBarrier: `paper`,
+        magnetObject: `clip`,
+        magnetCloseness: 30,
+        testedStations: { magnet: false, gravity: false, pushpull: false },
+        testedBarriers: [],
+        gravityMode: `lab`,
+        gravityObject: `apple`,
+        ppType: `push`,
+        ppSurface: `smooth`,
+        ppStrength: `medium`,
+        quizIndex: 0,
+        quizAnswers: {},
+        quizStreak: 0,
+        quizDone: false
+      };
+
+      updateStudentName(``);
+      const slider = document.getElementById(`magnet-distance-slider`);
+      if (slider) slider.value = `30`;
+      selectBarrier(`paper`);
+      syncBarrierTestedChips();
+      selectMagnetObject(`clip`);
+      setGravityMode(`lab`);
+      selectGravityObject(`apple`);
+      selectPushPullType(`push`);
+      selectPushPullSurface(`smooth`);
+      selectPushPullStrength(`medium`);
+      switchLabTab(`magnet`);
+      updateLabProgressBadge();
+      renderDetectiveQuestion();
+      goToPage(1);
+      if (statusMsg) statusMsg.textContent = `بازی از نو آماده شد!`;
+      saveAppState();
+      refreshIcons();
+    }
+
+    async function initApp() {
+      const saved = await loadSavedState();
+      if (saved && typeof saved === `object`) {
+        appState = Object.assign({}, appState, saved);
+        if (!appState.testedStations) {
+          appState.testedStations = { magnet: false, gravity: false, pushpull: false };
+        }
+        if (!Array.isArray(appState.testedBarriers)) {
+          appState.testedBarriers = [];
+        }
+        if (!appState.quizAnswers) {
+          appState.quizAnswers = {};
+        }
+      }
+
+      updateStudentName(appState.studentName || ``);
+      const slider = document.getElementById(`magnet-distance-slider`);
+      if (slider) slider.value = String(appState.magnetCloseness || 30);
+
+      selectBarrier(appState.magnetBarrier || `paper`);
+      selectMagnetObject(appState.magnetObject || `clip`);
+      appState.testedBarriers.forEach(function (b) { markBarrierTested(b); });
+      setGravityMode(appState.gravityMode || `lab`);
+      selectGravityObject(appState.gravityObject || `apple`);
+      selectPushPullType(appState.ppType || `push`);
+      selectPushPullSurface(appState.ppSurface || `smooth`);
+      selectPushPullStrength(appState.ppStrength || `medium`);
+      switchLabTab(appState.activeLabTab || `magnet`);
+      updateLabProgressBadge();
+      goToPage(appState.currentPage || 1);
+      refreshIcons();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
